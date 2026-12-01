@@ -1,0 +1,17 @@
+
+.player-viewer {
+
+}
+
+.player-viewer__title {
+    color: var(--color-text-primary-contrast);
+    font-size: var(--font-size-xl);
+    padding: var(--space-s) 0;
+}
+
+.player-viewer__list {
+
+    & > li {
+        list-style: none;
+    }
+}

@@ -1,0 +1,17 @@
+@layer reset, tokens, base, components, utilities;
+
+@import url(reset.css) layer(reset);
+@import url(tokens.css) layer(tokens);
+@import url(base.css) layer(base);
+
+@import url(components/header-nav.css) layer(components);
+@import url(components/footer.css) layer(components);
+@import url(components/btn.css) layer(components);
+@import url(components/player-viewer.css) layer(components);
+
+@import url(utils.css) layer(utilities);
+
+@font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/minecraft.ttf');
+}

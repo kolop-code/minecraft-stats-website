@@ -1,0 +1,7 @@
+
+.footer {
+    color: var(--color-text-primary-contrast);
+    width: 100%;
+    padding: var(--space-2xs);
+    font-size: var(--font-size-s);
+}

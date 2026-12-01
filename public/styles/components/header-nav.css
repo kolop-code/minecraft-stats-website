@@ -1,0 +1,25 @@
+
+.header-nav {
+    background: var(--color-primary);
+    display: flex;
+}
+
+.header-nav ul {
+    padding: var(--space-m);
+    display: flex;
+    gap: var(--space-m);
+
+    & li {
+        list-style: none;
+    }
+}
+
+.header-nav__navbar {
+    margin-left: auto;
+}
+
+.header-nav__item {
+    & a {
+        color: var(--color-text-primary);
+    }
+}

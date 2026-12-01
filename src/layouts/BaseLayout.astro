@@ -1,5 +1,10 @@
 ---
 
+//import "bootstrap/dist/css/bootstrap.css";
+
+import Footer from "../components/Footer.astro";
+import HeaderNav from "../components/HeaderNav.astro";
+
 interface Props {
     classes?: string
 }
@@ -14,18 +19,20 @@ const classes_list = classes === undefined ? [] : classes.split(" ");
 <head>
     <meta charset="utf-8"/>
     <link rel="stylesheet" href=`${import.meta.env.BASE_URL}styles/styles.css`/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content={Astro.generator}/>
     <script src=`${import.meta.env.BASE_URL}js/dark_theme.js` defer/>
     <title>Mathematics Vector</title>
 </head>
 <body class:list={classes_list} data-base-url={import.meta.env.BASE_URL}>
 <header>
+    <HeaderNav/>
     <slot name="after-header"/>
 </header>
 <slot/>
 <footer>
     <slot name="before-footer"/>
+    <Footer />
 </footer>
 </body>
 </html>

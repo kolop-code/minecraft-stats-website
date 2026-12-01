@@ -1,0 +1,15 @@
+
+.btn {
+    color: var(--color-text-primary);
+    padding: var(--space-2xs);
+    cursor: pointer;
+}
+
+.btn--action {
+    padding: 0;
+    text-decoration: none;
+}
+
+.btn--action:hover {
+    color: var(--color-text-hover);
+}
