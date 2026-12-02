@@ -1,0 +1,30 @@
+
+.hearts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xs) 0;
+}
+
+.heart {
+    height: 1.75rem;
+    position: relative;
+}
+
+.heart__container {
+    image-rendering: pixelated;
+    height: 100%;
+    width: auto;
+    position: relative;
+}
+
+.heart__overlay {
+    image-rendering: pixelated;
+    position: absolute;
+    height: 100%;
+    width: auto;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    object-fit: contain;
+}

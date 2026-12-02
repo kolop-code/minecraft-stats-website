@@ -9,10 +9,11 @@
 @import url(components/btn.css) layer(components);
 @import url(components/player-viewer/player-list.css) layer(components);
 @import url(components/player-viewer/card.css) layer(components);
+@import url(components/player-viewer/hearts.css) layer(components);
 
 @import url(utils.css) layer(utilities);
 
 @font-face {
     font-family: 'Minecraft';
-    src: url('../fonts/minecraft.ttf');
+    src: url(../fonts/minecraft.ttf) format("truetype");
 }

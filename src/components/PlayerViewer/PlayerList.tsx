@@ -1,18 +1,63 @@
 import React, {type JSX, StrictMode, useEffect, useState} from "react";
-import {type PlayerInventories, PlayerInventoriesScheme} from "../../../public/ts/types.ts";
-import Card from "./Card";
-import type {GetImageResult} from "astro";
+import {type PlayerInventories} from "../../../public/ts/types.ts";
 
-interface Props {
-    img: GetImageResult
+import Card from "./Card";
+import {Hearts} from "./Hearts";
+
+interface PlayerInventoryProps {
+    index: number;
+    data: PlayerInventories;
 }
 
-function PlayerList(props: Props): JSX.Element {
+interface PlayerItemProps {
+    item_name: string;
+}
+
+function PlayerItem(props: PlayerItemProps): JSX.Element {
+
+    const src = `${import.meta.env.BASE_URL}imgs/minecraft/item/${props.item_name.toLowerCase()}.png`
+
+    return (
+        <img src={src} alt="Item" width="16" height="16" className="player-item"
+        style={{left: 8, top: 8}}/>
+    );
+}
+
+function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
+    if (props.index === -1) {
+        return (
+            <p className="player-viewer__no-player-selected u-center">Please select a player.</p>
+        );
+    }
+
+    return (
+        <>
+            <p className="player-viewer__player-name">{props.data.inventories[props.index].display_name}</p>
+            <div className="player-viewer__inventory-container">
+                <img
+                    src={`${import.meta.env.BASE_URL}imgs/minecraft/inventory.png`}
+                    width="176" height="90"
+                    alt="inventory"
+                    className="player-viewer__inventory"
+                />
+            </div>
+            {
+                props.data.inventories[props.index].inventory.map((item, i) =>
+                    <PlayerItem item_name={item.item_name} key={i} />
+                )
+            }
+            <Hearts health={props.data.inventories[props.index].health} maxHealth={20} />
+        </>
+    );
+}
+
+function PlayerList(): JSX.Element {
 
     const [data, setData] = useState<PlayerInventories>({inventories: []});
     const [width, setWidth] = useState(0);
     const [minWidth, setMinWidth] = useState(0);
     const [maxWidth, setMaxWidth] = useState(0);
+    const [selectedIndex, setSelectedIndex] = useState(-1);
 
     useEffect(() => {
         setWidth(window.innerWidth / 2);
@@ -47,9 +92,9 @@ function PlayerList(props: Props): JSX.Element {
         const startWidth = width;
 
         const onMove = (e: PointerEvent) => {
-            const newWidth = startWidth + (e.clientX - startX)*2;
+            const newWidth = startWidth + (e.clientX - startX) * 2;
 
-            setWidth(Math.max(minWidth, Math.min(newWidth, maxWidth*2)));
+            setWidth(Math.max(minWidth, Math.min(newWidth, maxWidth * 2)));
             console.log(minWidth, width, maxWidth)
         }
 
@@ -77,6 +122,8 @@ function PlayerList(props: Props): JSX.Element {
                                     player_name={player.display_name}
                                     uuid={player.uuid}
                                     is_online={player.is_online}
+                                    index={i}
+                                    setIndex={setSelectedIndex}
                                 />
                             )
                         }
@@ -85,12 +132,7 @@ function PlayerList(props: Props): JSX.Element {
                 <div className="player__resize-handle"
                      onPointerDown={startResize}/>
                 <div className="player-viewer">
-                    <img
-                        src={`${import.meta.env.BASE_URL}imgs/minecraft/inventory.png`}
-                        width="176" height="90"
-                        alt="inventory"
-                        className="player-viewer__inventory"
-                    />
+                    <PlayerInventory data={data} index={selectedIndex}/>
                 </div>
             </div>
         </StrictMode>

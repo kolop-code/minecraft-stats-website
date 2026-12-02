@@ -1,14 +1,13 @@
 ---
-
+//@ts-ignore
 import PlayerList from "../components/PlayerViewer/PlayerList.tsx";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import {Image} from "astro:assets";
 
 ---
 
 
 <BaseLayout>
     <main>
-        <PlayerList img={Image} client:load />
+        <PlayerList client:load />
     </main>
 </BaseLayout>
