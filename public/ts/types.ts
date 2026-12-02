@@ -1,11 +1,44 @@
 import {z} from "astro/zod";
 
 
-const PlayerInventoriesScheme = z.object({
+export const PlayerInventoriesScheme = z.object({
     inventories: z.array(
         z.object({
             uuid: z.string(),
-            player_name: z.string()
+            display_name: z.string(),
+            is_online: z.boolean(),
+            health: z.number(),
+            play_time: z.number(),
+            exp: z.object({
+                exp: z.number(),
+                level: z.number()
+            }),
+            location: z.object({
+                x: z.number(),
+                y: z.number(),
+                z: z.number(),
+                world: z.string()
+            }),
+            inventory: z.array(
+                z.object({
+                    item_name: z.string(),
+                    position: z.number(),
+                    quantity: z.number(),
+                    enchantments: z.array(
+                        z.object({
+                            enchant: z.string(),
+                            level: z.number()
+                        })
+                    )
+                })
+            ),
+            potion_effects: z.array(
+                z.object({
+                    type: z.string(),
+                    amplifier: z.number(),
+                    duration: z.number()
+                })
+            )
         })
     )
 })

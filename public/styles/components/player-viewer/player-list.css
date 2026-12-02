@@ -1,0 +1,41 @@
+
+.player__container {
+    display: flex;
+}
+
+.player-list {
+    max-width: 75%;
+    resize: vertical;
+}
+
+.player-list__title {
+    color: var(--color-text-primary-contrast);
+    font-size: var(--font-size-xl);
+    padding: var(--space-s) 0;
+}
+
+.player-list__list {
+
+    & > li {
+        list-style: none;
+    }
+}
+
+.player-viewer {
+    width: 100%;
+}
+
+.player-viewer__inventory {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.player__resize-handle {
+    width: 6px;
+    color: gray;
+    flex-shrink: 0;
+    cursor: col-resize;
+    touch-action: none;
+    transition: background-color 0.15s;
+}

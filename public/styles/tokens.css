@@ -5,6 +5,9 @@
     --color-text-primary: #fff;
     --color-text-primary-contrast: #000;
 
+    --color-online: #0ddf0d;
+    --color-offline: #8f8f8f;
+
     --color-text-hover: #a9a9a9;
 
     --space-2xs: 0.25rem;

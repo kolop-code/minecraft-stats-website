@@ -1,0 +1,25 @@
+
+
+.card {
+    display: flex;
+    border: var(--border-width-1) solid gray;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 0 2px 2px;
+    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-m);
+    border-radius: 10rem;
+}
+
+.card__player-name {
+    font-size: var(--font-size-s);
+}
+
+.card__is-online {
+    font-size: var(--font-size-s);
+}
+
+.card__is-online--online {
+    color: var(--color-online);
+}
+
+.card__is-online--offline {
+    color: var(--color-offline);
+}

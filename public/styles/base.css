@@ -13,8 +13,9 @@ header {
 
 main {
     flex: 1;
-    max-width: 1320px;
-    padding: 0 10%;
+    width: 100%;
+    padding: 0 clamp(var(--space-s), 10%, var(--space-m));
+    align-self: center;
 }
 
 footer {
