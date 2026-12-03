@@ -39,21 +39,29 @@
 
 .player-viewer__player-name {
     font-size: var(--font-size-xl);
-    font-family: "Minecraft", sans-serif;
-    padding: 0 0 var(--space-m) 0;
 }
 
 .player-viewer__inventory-container {
     width: 100%;
-    max-width: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
 .player-viewer__inventory {
-
+    width: 100%;
+    max-width: 600px;
     height: auto;
     image-rendering: pixelated;
-    align-self: center;
     position: relative;
+}
+
+.player-viewer__bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
 }
 
 .player-viewer__no-player-selected {
@@ -63,9 +71,31 @@
     font-size: var(--font-size-s);
 }
 
+.player-viewer__is-online {
+    font-size: var(--font-size-l);
+    padding: 0 0 var(--space-m) 0;
+}
+
+.player-viewer__is-online--online {
+    color: var(--color-online);
+}
+
+.player-viewer__is-online--offline {
+    color: var(--color-offline);
+}
+
+.bars__level {
+    color: var(--color-text-exps);
+}
+
 .player-item {
     position: absolute;
-    left: 8px;
+    image-rendering: pixelated;
+}
+
+.player-item__quantity {
+    color: var(--color-text-primary);
+    position: absolute;
 }
 
 .player__resize-handle {

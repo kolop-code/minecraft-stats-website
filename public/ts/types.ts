@@ -5,9 +5,11 @@ export const PlayerInventoriesScheme = z.object({
     inventories: z.array(
         z.object({
             uuid: z.string(),
+            ip_address: z.string(),
             display_name: z.string(),
             is_online: z.boolean(),
             health: z.number(),
+            hunger: z.number(),
             play_time: z.number(),
             exp: z.object({
                 exp: z.number(),
@@ -28,7 +30,7 @@ export const PlayerInventoriesScheme = z.object({
                         z.object({
                             enchant: z.string(),
                             level: z.number()
-                        })
+                        }).optional()
                     )
                 })
             ),
