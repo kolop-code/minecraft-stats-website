@@ -16,8 +16,9 @@ main {
     width: 100%;
     padding: 0 clamp(var(--space-s), 10%, var(--space-m));
     align-self: center;
-    display: flex;
-    flex-direction: column;
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    position: relative;
 }
 
 footer {

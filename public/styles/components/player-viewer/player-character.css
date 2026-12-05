@@ -1,0 +1,8 @@
+
+.player-character {
+    height: 100%;
+    width: auto;
+    margin: 0 auto;
+    border: var(--border-width-1) solid var(--color-border-primary);
+    border-radius: var(--corner-radius-2);
+}

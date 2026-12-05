@@ -3,6 +3,9 @@ import {type PlayerInventories} from "../../../public/ts/types.ts";
 
 import Card from "./Card";
 import {Hearts} from "./Hearts";
+import {Bar} from "./Bar.tsx";
+import {PlayerCharacter} from "./PlayerCharacter.tsx";
+import MinecraftItem from "./MinecraftItem.tsx";
 
 interface PlayerInventoryProps {
     index: number;
@@ -18,8 +21,7 @@ interface PlayerItemProps {
 }
 
 function PlayerItem(props: PlayerItemProps): JSX.Element {
-
-    const offset_1 = 8 * props.scale;
+    const offset_1 = 48 * props.scale;
     const offset_2 = 4 * props.scale;
     const size = 16 * props.scale;
     const gap = 2 * props.scale;
@@ -37,21 +39,22 @@ function PlayerItem(props: PlayerItemProps): JSX.Element {
         } else {
             position.y = row * (size + gap);
         }
-    }
+    } else if (props.position >= 36 && props.position < 40) {
+        const row = Math.floor((props.position - 36) / 2);
+        const column = props.position % 2;
 
-    const src = `${import.meta.env.BASE_URL}imgs/minecraft/item/${props.item_name.toLowerCase()}.png`
+        position.x = column * (size + gap) - (40 * props.scale);
+        position.y = row * (size + gap);
+    } else {
+        position.y = 3 * (size + gap) + offset_2;
+        position.x = -31 * props.scale;
+    }
 
     return (
         <>
-            <img src={src} alt="Item" width="16" height="16" className="player-item"
-                 style={
-                     {
-                         left: offset_1 + Math.floor(props.oversize / 2) + position.x,
-                         top: offset_1 + position.y,
-                         width: size,
-                         height: size,
-                     }
-                 }/>
+            <MinecraftItem x={offset_1 + Math.floor(props.oversize / 2) + position.x}
+                           y={(8 * props.scale) + position.y}
+                           id={props.item_name.toLowerCase()} size={size}/>
             {
                 (props.quantity > 1 && <p
                     className="player-item__quantity mc-text"
@@ -60,7 +63,7 @@ function PlayerItem(props: PlayerItemProps): JSX.Element {
                             width: size / 2,
                             height: size / 2,
                             left: offset_1 + Math.floor(props.oversize / 2) + position.x + size / 2,
-                            top: offset_1 + position.y + size / 2,
+                            top: (8 * props.scale) + position.y + size / 2,
                             fontSize: size / 3
                         }}
                 >
@@ -81,11 +84,12 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
     const [scale, setScale] = useState(0);
     const [oversize, setOversize] = useState(0);
 
-    const inventory_base_width = 176;
+    const inventory_base_width = 216;
     const img_element = useRef(null);
     const container_element = useRef(null);
 
     const player = props.data.inventories[props.index];
+    const playtime_string = `${String(Math.floor(player.play_time / 72_000)).padStart(3, "0")}:${String(Math.floor(player.play_time / 1_200) % 60).padStart(2, "0")}:${String(Math.floor(player.play_time / 20) % 60).padStart(2, "0")}`;
 
     useEffect(() => {
         const observer1 = new ResizeObserver(entries => {
@@ -148,6 +152,32 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
                 <p className="bars__level mc-text">{player.exp.level}</p>
                 <Hearts where="hunger" health={player.hunger} maxHealth={20} reverse={true}/>
             </div>
+            <Bar progress={player.exp.exp} bar_type="exp"/>
+            {/*<div className="player-viewer__equipment">*/}
+            {/*    <div className="equipment__container" style={{width: scale * 32}}><img*/}
+            {/*        src={`${import.meta.env.BASE_URL}imgs/minecraft/equipment_inventory.png`} alt="equimpment"*/}
+            {/*        className="equipment"/></div>*/}
+            {/*    <PlayerCharacter width={250} height={400} model={player.skin_data.model}*/}
+            {/*                     skin_url={player.skin_data.skin} cape_url={player.skin_data.cape}/>*/}
+            {/*    <div className="offhand__container" style={{width: scale * 32}}><img*/}
+            {/*        src={`${import.meta.env.BASE_URL}imgs/minecraft/offhand_inventory.png`} alt="offhand"*/}
+            {/*        className="offhand"/></div>*/}
+            {/*</div>*/}
+            <div className="player-viewer__grid">
+                <div className="player-viewer__grid-container">
+                    <p className="player-viewer__grid-name mc-text">Location:</p>
+                    <p className="player-viewer__grid-value mc-text">{`(${player.location.x}, ${player.location.y}, ${player.location.z})`}</p>
+                </div>
+                <div className="player-viewer__grid-container">
+                    <p className="player-viewer__grid-name mc-text">World:</p>
+                    <p className="player-viewer__grid-value mc-text">{`${player.location.world}`}</p>
+                </div>
+                <div className="player-viewer__grid-container">
+                    <p className="player-viewer__grid-name mc-text">Playtime:</p>
+                    <p className="player-viewer__grid-value mc-text">{playtime_string}</p>
+                </div>
+            </div>
+            {/*<MinecraftItem id="grass_block"/>*/}
         </>
     );
 }

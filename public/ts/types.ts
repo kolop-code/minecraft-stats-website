@@ -40,7 +40,12 @@ export const PlayerInventoriesScheme = z.object({
                     amplifier: z.number(),
                     duration: z.number()
                 })
-            )
+            ),
+            skin_data: z.object({
+                skin: z.string(),
+                cape: z.string(),
+                model: z.string()
+            })
         })
     )
 })

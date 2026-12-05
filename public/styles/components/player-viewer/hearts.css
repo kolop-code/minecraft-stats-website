@@ -5,6 +5,7 @@
     justify-content: center;
     height: 100%;
     width: fit-content;
+    grid-area: bar;
 }
 
 .heart {
