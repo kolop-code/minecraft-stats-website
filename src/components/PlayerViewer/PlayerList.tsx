@@ -6,6 +6,7 @@ import {Hearts} from "./Hearts";
 import {Bar} from "./Bar.tsx";
 import {PlayerCharacter} from "./PlayerCharacter.tsx";
 import MinecraftItem from "./MinecraftItem.tsx";
+import PotionEffects from "./PotionEffects.tsx";
 
 interface PlayerInventoryProps {
     index: number;
@@ -52,7 +53,7 @@ function PlayerItem(props: PlayerItemProps): JSX.Element {
 
     return (
         <>
-            <MinecraftItem x={offset_1 + Math.floor(props.oversize / 2) + position.x}
+            <MinecraftItem x={offset_1 + Math.max(0, Math.floor(props.oversize / 2)) + position.x}
                            y={(8 * props.scale) + position.y}
                            id={props.item_name.toLowerCase()} size={size}/>
             {
@@ -62,7 +63,7 @@ function PlayerItem(props: PlayerItemProps): JSX.Element {
                         {
                             width: size / 2,
                             height: size / 2,
-                            left: offset_1 + Math.floor(props.oversize / 2) + position.x + size / 2,
+                            left: offset_1 + Math.max(0, Math.floor(props.oversize / 2)) + position.x + size / 2,
                             top: (8 * props.scale) + position.y + size / 2,
                             fontSize: size / 3
                         }}
@@ -74,7 +75,7 @@ function PlayerItem(props: PlayerItemProps): JSX.Element {
     );
 }
 
-function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
+function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
     if (props.index === -1) {
         return (
             <p className="player-viewer__no-player-selected u-center">Please select a player.</p>
@@ -83,6 +84,8 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
 
     const [scale, setScale] = useState(0);
     const [oversize, setOversize] = useState(0);
+    const [potionEffectsWidth, setPotionEffectsWidth] = useState(0);
+    const [inventoryHeight, setInventoryHeight] = useState(0);
 
     const inventory_base_width = 216;
     const img_element = useRef(null);
@@ -95,6 +98,7 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
         const observer1 = new ResizeObserver(entries => {
             const {width, height} = entries[0].contentRect;
 
+            setInventoryHeight(height);
             setScale(width / inventory_base_width);
         })
 
@@ -128,7 +132,8 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
             }>
                 {player.is_online ? "online" : "offline"}
             </p>
-            <div className="player-viewer__inventory-container" ref={container_element}>
+            <div className="player-viewer__inventory-container" ref={container_element}
+            style={{gap: "25px", maxHeight: inventoryHeight}}>
                 <img
                     src={`${import.meta.env.BASE_URL}imgs/minecraft/inventory.png`}
                     width={inventory_base_width} height="90"
@@ -139,13 +144,14 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
                 {
                     player.inventory.map((item, i) =>
                         <PlayerItem position={item.position}
-                                    oversize={oversize}
+                                    oversize={oversize - potionEffectsWidth - 25}
                                     item_name={item.item_name}
                                     quantity={item.quantity}
                                     key={i} scale={scale}
                         />
                     )
                 }
+                <PotionEffects scale={scale} setPotionEffectsWidth={setPotionEffectsWidth} potion_name={player.potion_effects} />
             </div>
             <div className="player-viewer__bars">
                 <Hearts where="hearts" health={player.health} maxHealth={20}/>
@@ -177,7 +183,6 @@ function PlayerInventory(props: PlayerInventoryProps): JSX.Element {
                     <p className="player-viewer__grid-value mc-text">{playtime_string}</p>
                 </div>
             </div>
-            {/*<MinecraftItem id="grass_block"/>*/}
         </>
     );
 }
@@ -263,7 +268,7 @@ function PlayerList(): JSX.Element {
                 <div className="player__resize-handle"
                      onPointerDown={startResize}/>
                 <div className="player-viewer">
-                    <PlayerInventory data={data} index={selectedIndex}/>
+                    <PlayerViewer data={data} index={selectedIndex}/>
                 </div>
             </div>
         </StrictMode>

@@ -18,6 +18,7 @@
     "astro": "^7.4.13",
     "block-model-renderer": "^3.3.0",
     "bootstrap": "^5.3.9",
+    "jszip": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "skinview3d": "^3.4.2",

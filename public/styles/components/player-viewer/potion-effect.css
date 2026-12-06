@@ -1,0 +1,39 @@
+
+
+.potion-effect__container {
+    display: flex;
+    gap: var(--space-xs);
+    flex-direction: column;
+    height: 100%;
+    width: fit-content;
+    overflow-y: scroll;
+    flex-shrink: 0;
+}
+
+.potion-effect {
+    display: flex;
+    gap: var(--space-xs);
+    position: relative;
+    padding-right: var(--space-xs);
+    flex-shrink: 0;
+}
+
+.potion-effect__bg {
+    position: absolute;
+    image-rendering: pixelated;
+}
+
+.potion-effect__icon {
+    position: absolute;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.potion-effect__icons {
+    height: auto;
+    flex-shrink: 0;
+}
+
+.potion-effect__time {
+    flex-shrink: 0;
+}
