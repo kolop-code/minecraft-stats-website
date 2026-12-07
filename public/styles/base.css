@@ -5,6 +5,7 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    background: var(--color-bg);
 }
 
 header {
@@ -28,4 +29,14 @@ footer {
 .mc-text {
     font-family: "Minecraft", sans-serif;
     text-shadow: rgba(0, 0, 0, 0.5) 2px 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(body.light-theme)) {
+        color-scheme: dark;
+    }
+}
+
+:root:has(body.dark-theme) {
+    color-scheme: dark;
 }

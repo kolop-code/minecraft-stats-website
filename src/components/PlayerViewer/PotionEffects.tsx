@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import {getMinecraftTexture} from "../../../public/ts/minecraftRenderer.ts";
-import {getStringTime} from "../../../public/ts/utilities.ts";
+import {getAsset, getStringTime} from "../../../public/ts/utilities.ts";
 
 
 interface Props {
@@ -27,7 +27,7 @@ export default function PotionEffects(
         setPotionEffectsWidth
     }: Props) {
 
-    const [textureBg, setTextureBg] = useState<string>();
+    const potion_bg = getAsset({path: "textures/gui/sprites/hud/effect_background.png"})
 
     const textureArray: Texture[] = [];
 
@@ -53,19 +53,10 @@ export default function PotionEffects(
                 })
         })
 
-        let cancelledBg = false;
-
-        getMinecraftTexture("textures/gui/sprites/hud/effect_background.png")
-            .then(url => {
-                if (!cancelledBg)
-                    setTextureBg(url);
-            });
-
         return () => {
             textureArray.map((texture: Texture) => {
                 texture.cancelled = true;
             })
-            cancelledBg = true;
         };
     })
 
@@ -91,7 +82,7 @@ export default function PotionEffects(
                 textureArray.map((texture: Texture, index: number) =>
                     <div className="potion-effect" style={{height: scale * 24}} key={index}>
                         <div className="potion-effect__icons" style={{width: scale * 24, height: scale * 24}}>
-                            <img src={textureBg} alt={`${texture.name}-bg`} className="potion-effect__bg"
+                            <img src={potion_bg} alt={`${texture.name}-bg`} className="potion-effect__bg"
                                  width="24" height="24" style={
                                                             {
                                                                 width: scale * 24,

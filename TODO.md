@@ -1,6 +1,6 @@
 # TODO list
 
-- [ ] Add to PlayerViewer more information about player (e.g. location, basic stats, more...)
+- [x] ~~Add to PlayerViewer more information about player (e.g. location, basic stats, more...)~~
 - [ ] Get additional real time info about player only when he is opened in the PlayerViewer tab.
 - [ ] use database instead of saving data to file?
 - [ ] Think of modern design for PlayerList tab with possibility of filtering, sorting and searching players.

@@ -23,6 +23,19 @@
     padding: var(--space-s) 0;
 }
 
+.player-list__search {
+    display: none;
+}
+
+.player-list__search + input {
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 0 2px 2px;
+    border-radius: 10rem;
+    border: var(--border-width-1) solid var(--color-border-primary);
+    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
 .player-list__list {
 
     & > li {
@@ -44,6 +57,14 @@
 
 .player-viewer__player-name {
     font-size: var(--font-size-xl);
+}
+
+.player-viewer__player-uuid {
+    font-size: var(--font-size-xs);
+}
+
+.player-viewer__player-ip {
+    font-size: var(--font-size-xs);
 }
 
 .player-viewer__inventory-container {

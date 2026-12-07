@@ -1,4 +1,4 @@
-import React, {type JSX, StrictMode, useEffect, useRef, useState} from "react";
+import React, {type FormEvent, type JSX, StrictMode, useEffect, useRef, useState} from "react";
 import {type PlayerInventories} from "../../../public/ts/types.ts";
 
 import Card from "./Card";
@@ -124,7 +124,11 @@ function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
 
     return (
         <>
-            <p className="player-viewer__player-name mc-text">{player.display_name}</p>
+            <div className="player-viewer__head">
+                <p className="player-viewer__player-name mc-text">{`${player.display_name}`}</p>
+                <p className="player-viewer__player-uuid mc-text">{`uuid: ${player.uuid}`}</p>
+                <p className="player-viewer__player-ip mc-text">{`ip: ${player.ip_address}`}</p>
+            </div>
             <p className={player.is_online ?
                 "player-viewer__is-online mc-text player-viewer__is-online--online"
                 :
@@ -154,9 +158,18 @@ function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
                 <PotionEffects scale={scale} setPotionEffectsWidth={setPotionEffectsWidth} potion_name={player.potion_effects} />
             </div>
             <div className="player-viewer__bars">
-                <Hearts where="hearts" health={player.health} maxHealth={20}/>
+                <Hearts textures={{
+                    container: "textures/gui/sprites/hud/heart/container.png",
+                    half: "textures/gui/sprites/hud/heart/half.png",
+                    full: "textures/gui/sprites/hud/heart/full.png"
+                }}
+                        health={player.health} maxHealth={20}/>
                 <p className="bars__level mc-text">{player.exp.level}</p>
-                <Hearts where="hunger" health={player.hunger} maxHealth={20} reverse={true}/>
+                <Hearts textures={{
+                    container: "textures/gui/sprites/hud/food_empty.png",
+                    half: "textures/gui/sprites/hud/food_half.png",
+                    full: "textures/gui/sprites/hud/food_full.png"
+                }} health={player.hunger} maxHealth={20} reverse={true}/>
             </div>
             <Bar progress={player.exp.exp} bar_type="exp"/>
             {/*<div className="player-viewer__equipment">*/}
@@ -243,6 +256,10 @@ function PlayerList(): JSX.Element {
         window.addEventListener("pointerup", onUp);
     }
 
+    function submitSearch(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+    }
+
     return (
         <StrictMode>
             <div className="player__container">
@@ -250,10 +267,19 @@ function PlayerList(): JSX.Element {
                      style={{width}}
                 >
                     <h2 className="player-list__title">Players</h2>
+                    <search>
+                        <form onSubmit={submitSearch}>
+                            <label htmlFor="player-list__search" className="player-list__search" />
+                            <input type="search" placeholder="Find a player..." id="player-list__search" />
+                        </form>
+                    </search>
                     <ul className="player-list__list">
                         {
                             data.inventories.map((player, i) =>
                                 <Card
+                                    health={player.health}
+                                    hunger={player.hunger}
+                                    ip_address={player.ip_address}
                                     key={player.uuid}
                                     player_name={player.display_name}
                                     uuid={player.uuid}
