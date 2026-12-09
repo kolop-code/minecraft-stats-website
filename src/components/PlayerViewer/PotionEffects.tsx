@@ -4,8 +4,8 @@ import {getAsset, getStringTime} from "../../../public/ts/utilities.ts";
 
 
 interface Props {
-    potion_name: {
-        type: string;
+    potion: {
+        potion_type: string;
         amplifier: number;
         duration: number;
     }[];
@@ -22,7 +22,7 @@ interface Texture {
 
 export default function PotionEffects(
     {
-        potion_name,
+        potion,
         scale,
         setPotionEffectsWidth
     }: Props) {
@@ -31,9 +31,9 @@ export default function PotionEffects(
 
     const textureArray: Texture[] = [];
 
-    for (const texture of potion_name) {
+    for (const texture of potion) {
         textureArray.push({
-            name: texture.type,
+            name: texture.potion_type,
             texture: useState<string>(),
             cancelled: false,
             duration: texture.duration,

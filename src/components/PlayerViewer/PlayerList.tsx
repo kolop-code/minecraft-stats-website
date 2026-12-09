@@ -7,16 +7,16 @@ import {useMinecraftSocket} from "../../../public/ts/useMinecraftSocket.ts";
 
 function PlayerList(): JSX.Element {
 
-    const [data, setData] = useState<PlayerInventories>({inventories: []});
     const [width, setWidth] = useState(0);
     const [minWidth, setMinWidth] = useState(0);
     const [maxWidth, setMaxWidth] = useState(0);
-    const [selectedIndex, setSelectedIndex] = useState(-1);
+    const [selectedUuid, setSelectedUuid] = useState<string | null>(null);
 
     const {
-        players,
+        playersList,
+        playerDetails,
         connected
-    } = useMinecraftSocket();
+    } = useMinecraftSocket(selectedUuid);
 
     useEffect(() => {
         setWidth(window.innerWidth / 2);
@@ -75,7 +75,7 @@ function PlayerList(): JSX.Element {
                     </search>
                     <ul className="player-list__list">
                         {
-                            players.map((player, i) =>
+                            playersList.map((player, i) =>
                                 <Card
                                     health={player.health}
                                     hunger={player.hunger}
@@ -85,7 +85,7 @@ function PlayerList(): JSX.Element {
                                     uuid={player.uuid}
                                     is_online={player.is_online}
                                     index={i}
-                                    setIndex={setSelectedIndex}
+                                    setUuid={setSelectedUuid}
                                 />
                             )
                         }
@@ -94,7 +94,7 @@ function PlayerList(): JSX.Element {
                 <div className="player__resize-handle"
                      onPointerDown={startResize}/>
                 <div className="player-viewer">
-                    {/*<PlayerViewer data={data} index={selectedIndex}/>*/}
+                    <PlayerViewer player={playerDetails}/>
                 </div>
             </div>
         </StrictMode>

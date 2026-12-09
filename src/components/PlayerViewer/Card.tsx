@@ -9,13 +9,13 @@ interface Props {
     health: number,
     hunger: number,
     index: number,
-    setIndex: (index: number) => void
+    setUuid: (uuid: string) => void
 }
 
 export default function Card(props: Props): JSX.Element {
 
     return (
-        <li className="card" key={props.uuid} onClick={(event) => props.setIndex(props.index)}>
+        <li className="card" key={props.uuid} onClick={(event) => props.setUuid(props.uuid)}>
             <ul className="card__list">
                 <li key={1} className="card__player-name mc-text u-center">{props.player_name}</li>
                 <li key={2} className={props.is_online ?

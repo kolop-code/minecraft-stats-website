@@ -6,14 +6,14 @@ import {Hearts} from "./Hearts";
 import {Bar} from "./Bar.tsx";
 import PotionEffects from "./PotionEffects.tsx";
 import {PlayerItem} from "./PlayerItem.tsx";
+import type {PlayerDetails} from "../../../public/ts/useMinecraftSocket.ts";
 
-interface PlayerInventoryProps {
-    index: number;
-    data: PlayerInventories;
-}
-
-export function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
-    if (props.index === -1) {
+export function PlayerViewer({
+                                 player
+                             }: {
+    player: PlayerDetails | null
+}): JSX.Element {
+    if (player === null || player === undefined) {
         return (
             <p className="player-viewer__no-player-selected u-center">Please select a player.</p>
         );
@@ -28,7 +28,6 @@ export function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
     const img_element = useRef(null);
     const container_element = useRef(null);
 
-    const player = props.data.inventories[props.index];
     const playtime_string = `${String(Math.floor(player.play_time / 72_000)).padStart(3, "0")}:${String(Math.floor(player.play_time / 1_200) % 60).padStart(2, "0")}:${String(Math.floor(player.play_time / 20) % 60).padStart(2, "0")}`;
 
     useEffect(() => {
@@ -62,7 +61,7 @@ export function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
     return (
         <>
             <div className="player-viewer__head">
-                <p className="player-viewer__player-name mc-text">{`${player.display_name}`}</p>
+                <p className="player-viewer__player-name mc-text">{`${player.name}`}</p>
                 <p className="player-viewer__player-uuid mc-text">{`uuid: ${player.uuid}`}</p>
                 <p className="player-viewer__player-ip mc-text">{`ip: ${player.ip_address}`}</p>
             </div>
@@ -82,17 +81,18 @@ export function PlayerViewer(props: PlayerInventoryProps): JSX.Element {
                     className="player-viewer__inventory"
                     ref={img_element}
                 />
-                {
+                { /*TODO: When dynamically updated, it creates multiple instances of same items and it messes with inventory*/
                     player.inventory.map((item, i) =>
                         <PlayerItem position={item.position}
                                     oversize={oversize - potionEffectsWidth - 25}
                                     item_name={item.item_name}
                                     quantity={item.quantity}
-                                    key={i} scale={scale}
+                                    key={item.position} scale={scale}
                         />
                     )
                 }
-                <PotionEffects scale={scale} setPotionEffectsWidth={setPotionEffectsWidth} potion_name={player.potion_effects} />
+                <PotionEffects scale={scale} setPotionEffectsWidth={setPotionEffectsWidth}
+                               potion={player.potions}/>
             </div>
             <div className="player-viewer__bars">
                 <Hearts textures={{

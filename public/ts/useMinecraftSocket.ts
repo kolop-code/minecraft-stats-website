@@ -13,28 +13,90 @@ const PlayerListScheme = z.array(
 )
 
 const PlayerDetailsScheme = z.object({
-
+    name: z.string(),
+    uuid: z.string(),
+    ip_address: z.string(),
+    is_online: z.boolean(),
+    health: z.number(),
+    hunger: z.number(),
+    play_time: z.number(),
+    inventory: z.array(
+        z.object({
+            item_name: z.string(),
+            position: z.number(),
+            quantity: z.number(),
+            enchantments: z.array(
+                z.object({
+                    enchant: z.string(),
+                    level: z.number()
+                })
+            )
+        })
+    ),
+    exp: z.object({
+        exp: z.number(),
+        level: z.number()
+    }),
+    location: z.object({
+        x: z.number(),
+        y: z.number(),
+        z: z.number(),
+        chunk_x: z.number(),
+        chunk_z: z.number(),
+        world: z.string()
+    }),
+    potions: z.array(
+        z.object({
+            potion_type: z.string(),
+            duration: z.number(),
+            amplifier: z.number()
+        })
+    )
 })
 
 export type PlayerList = z.infer<typeof PlayerListScheme>;
+export type PlayerDetails = z.infer<typeof PlayerDetailsScheme>;
 
 type ServerMessage = {
     type: "players_snapshot" | "players_update",
     players: PlayerList
 } | {
     type: "player_snapshot" | "player_update",
+    data: PlayerDetails
 }
 
 const WS_URL = "ws://127.0.0.1:8080";
 
-export function useMinecraftSocket() {
+export function useMinecraftSocket(uuid: string | null) {
 
     const socketRef = useRef<WebSocket | null>(null);
+    const uuidRef = useRef(uuid);
 
-    const [players, setPlayers] = useState<PlayerList>([]);
+    const [playersList, setPlayersList] = useState<PlayerList>([]);
+    const [playerDetails, setPlayerDetails] = useState<PlayerDetails | null>(null);
 
     const [connected, setConnected] = useState(false);
 
+    useEffect(() => {
+        uuidRef.current = uuid;
+
+        const socket = socketRef.current;
+
+        if (!socket || socket.readyState !== WebSocket.OPEN) {
+            return;
+        }
+
+        if (uuid) {
+            socket.send(JSON.stringify({
+                type: "watch_player",
+                uuid: uuid
+            }));
+        } else {
+            socket.send(JSON.stringify({
+                type: "unwatch_player"
+            }));
+        }
+    }, [uuid])
 
     // Establish WebSocket connection
     useEffect(() => {
@@ -48,6 +110,13 @@ export function useMinecraftSocket() {
             socket.send(JSON.stringify({
                 type: "subscribe_players"
             }));
+            const uuid = uuidRef.current;
+            if (uuid) {
+                socket.send(JSON.stringify({
+                    type: "watch_player",
+                    uuid: uuid
+                }))
+            }
         });
 
         socket.addEventListener("message", (event) => {
@@ -57,8 +126,16 @@ export function useMinecraftSocket() {
             switch (message.type) {
 
                 case "players_snapshot":
+                    setPlayersList(message.players);
+                    break
                 case "players_update":
-                    setPlayers(message.players);
+                    setPlayersList(message.players);
+                    break;
+                case "player_snapshot":
+                    setPlayerDetails(message.data);
+                    break;
+                case "player_update":
+                    setPlayerDetails(message.data);
                     break;
             }
         });
@@ -75,7 +152,8 @@ export function useMinecraftSocket() {
     }, []);
 
     return {
-        players,
+        playersList: playersList,
+        playerDetails: playerDetails,
         connected
     };
 }
