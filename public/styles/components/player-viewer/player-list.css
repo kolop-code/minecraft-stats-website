@@ -17,10 +17,21 @@
     padding: var(--space-m);
 }
 
+.player-list__head {
+    display: flex;
+}
+
 .player-list__title {
     color: var(--color-text-primary-contrast);
     font-size: var(--font-size-xl);
     padding: var(--space-s) 0;
+}
+.player-list__connection-state {
+    margin-left: auto;
+    margin-top: auto;
+    height: fit-content;
+    padding-bottom: var(--space-s);
+    font-size: var(--font-size-s);
 }
 
 .player-list__search {

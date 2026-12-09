@@ -100,52 +100,73 @@ export function useMinecraftSocket(uuid: string | null) {
 
     // Establish WebSocket connection
     useEffect(() => {
+        let socket: WebSocket | null = null;
+        let reconnectTimer: ReturnType<typeof setTimeout>;
+        let reconnectAttempts = 0;
+        let shouldReconnect = true;
 
-        const socket = new WebSocket(WS_URL);
+        const connect = () => {
+            if (!shouldReconnect) return;
 
-        socketRef.current = socket;
+            socket = new WebSocket(WS_URL);
+            socketRef.current = socket;
 
-        socket.addEventListener("open", () => {
-            setConnected(true);
-            socket.send(JSON.stringify({
-                type: "subscribe_players"
-            }));
-            const uuid = uuidRef.current;
-            if (uuid) {
-                socket.send(JSON.stringify({
-                    type: "watch_player",
-                    uuid: uuid
-                }))
-            }
-        });
+            socket.addEventListener("open", () => {
+                reconnectAttempts = 0;
+                setConnected(true);
+                socket?.send(JSON.stringify({
+                    type: "subscribe_players"
+                }));
+                const uuid = uuidRef.current;
+                if (uuid) {
+                    socket?.send(JSON.stringify({
+                        type: "watch_player",
+                        uuid: uuid
+                    }))
+                }
+            });
 
-        socket.addEventListener("message", (event) => {
+            socket.addEventListener("message", (event) => {
 
-            const message = JSON.parse(event.data) as ServerMessage;
+                const message = JSON.parse(event.data) as ServerMessage;
 
-            switch (message.type) {
+                switch (message.type) {
 
-                case "players_snapshot":
-                    setPlayersList(message.players);
-                    break
-                case "players_update":
-                    setPlayersList(message.players);
-                    break;
-                case "player_snapshot":
-                    setPlayerDetails(message.data);
-                    break;
-                case "player_update":
-                    setPlayerDetails(message.data);
-                    break;
-            }
-        });
+                    case "players_snapshot":
+                        setPlayersList(message.players);
+                        break
+                    case "players_update":
+                        setPlayersList(message.players);
+                        break;
+                    case "player_snapshot":
+                        setPlayerDetails(message.data);
+                        break;
+                    case "player_update":
+                        setPlayerDetails(message.data);
+                        break;
+                }
+            });
 
-        socket.addEventListener("close", () => {
-            setConnected(false);
-        });
+            socket.addEventListener("close", () => {
+                setConnected(false);
+
+                if (!shouldReconnect) return;
+
+                const delay = Math.min(
+                    1000 * Math.pow(2, reconnectAttempts),
+                    30000
+                );
+
+                reconnectAttempts++;
+
+                reconnectTimer = setTimeout(connect, delay);
+            });
+        }
+
+        connect();
 
         return () => {
-            socket.close();
+            socket?.close();
             socketRef.current = null;
         };
 

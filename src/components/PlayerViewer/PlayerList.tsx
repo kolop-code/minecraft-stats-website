@@ -66,7 +66,11 @@ function PlayerList(): JSX.Element {
                 <div className="player-list"
                      style={{width}}
                 >
-                    <h2 className="player-list__title">Players</h2>
+                    <div className="player-list__head">
+                        <h2 className="player-list__title">Players</h2>
+                        {connected && <p className="player-list__connection-state">{`Connected`}</p>}
+                        {!connected && <p className="player-list__connection-state">{`Reconnecting`}</p>}
+                    </div>
                     <search>
                         <form onSubmit={submitSearch}>
                             <label htmlFor="player-list__search" className="player-list__search" />
