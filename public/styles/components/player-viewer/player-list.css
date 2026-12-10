@@ -70,6 +70,14 @@
     font-size: var(--font-size-xl);
 }
 
+.player-viewer__money {
+    color: var(--color-money);
+}
+
+.player-viewer__money--subzero {
+    color: var(--color-money-subzero);
+}
+
 .player-viewer__player-uuid {
     font-size: var(--font-size-xs);
 }

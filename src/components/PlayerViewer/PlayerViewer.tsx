@@ -61,7 +61,12 @@ export function PlayerViewer({
     return (
         <>
             <div className="player-viewer__head">
-                <p className="player-viewer__player-name mc-text">{`${player.name}`}</p>
+                <p className="player-viewer__player-name mc-text">
+                    {player.money !== undefined ? `${player.name} - ` : player.name}
+                    {player.money !== undefined && <span className={player.money >= 0 ? "player-viewer__money mc-text"
+                        : "player-viewer__money player-viewer__money--subzero mc-text"}>
+                        {`$${player.money.toLocaleString("en-us")}`}</span>}
+                </p>
                 <p className="player-viewer__player-uuid mc-text">{`uuid: ${player.uuid}`}</p>
                 <p className="player-viewer__player-ip mc-text">{`ip: ${player.ip_address}`}</p>
             </div>

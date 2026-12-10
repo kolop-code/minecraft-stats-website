@@ -13,6 +13,7 @@
 - [ ] add player activity timeline? (log every activity and show it in timeline)
 - [x] ~~Add to PlayerViewer players potion effects~~
 - [ ] Show details about item when users cursor collide with item (name, enchants and namespace)
+- [x] ~~Hook with Vault plugin to get economy info.~~
 
 # Ideas
 

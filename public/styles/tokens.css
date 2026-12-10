@@ -11,6 +11,8 @@
 
     --color-border-primary: #838383;
 
+    --color-money: #54fd54;
+    --color-money-subzero: #fd5454;
     --color-text-exps: #84d342;
     --color-online: #0ddf0d;
     --color-offline: #777777; /*#595959*/

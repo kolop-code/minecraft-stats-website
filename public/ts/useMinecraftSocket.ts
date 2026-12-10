@@ -20,6 +20,7 @@ const PlayerDetailsScheme = z.object({
     health: z.number(),
     hunger: z.number(),
     play_time: z.number(),
+    money: z.number().optional(),
     inventory: z.array(
         z.object({
             item_name: z.string(),
