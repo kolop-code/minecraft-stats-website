@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {getMinecraftTexture} from "../../../public/ts/minecraftRenderer.ts";
 import {getAsset, getStringTime} from "../../../public/ts/utilities.ts";
 

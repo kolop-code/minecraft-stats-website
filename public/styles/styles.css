@@ -13,6 +13,8 @@
 @import url(components/player-viewer/bar.css) layer(components);
 @import url(components/player-viewer/player-character.css) layer(components);
 @import url(components/player-viewer/potion-effect.css) layer(components);
+@import url(components/player-viewer/list-container.css) layer(components);
+@import url(components/authentication.css) layer(components);
 
 @import url(utils.css) layer(utilities);
 

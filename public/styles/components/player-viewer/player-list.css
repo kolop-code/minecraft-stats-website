@@ -47,13 +47,6 @@
     margin-bottom: var(--space-l);
 }
 
-.player-list__list {
-
-    & > li {
-        list-style: none;
-    }
-}
-
 .player-viewer {
     width: 100%;
     position: relative;

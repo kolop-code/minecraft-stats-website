@@ -19,6 +19,8 @@
 
     --color-text-hover: #a9a9a9;
 
+    --color-input-bg: #2b2a33;
+
     --space-2xs: 0.25rem;
     --space-xs: calc(var(--space-2xs) * 2);
     --space-s: calc(var(--space-2xs) * 3);

@@ -6,8 +6,8 @@ export function getStringTime(time: number): string {
 }
 
 export function getAsset({
-                      path
-                  }: {
+                             path
+                         }: {
     path: string;
 }) {
     const [tex, setTex] = useState<string>();
@@ -26,4 +26,30 @@ export function getAsset({
     })
 
     return tex;
+}
+
+export function getPreferencies<T>(path: string, initial_value: T) {
+    const [value, setValue] = useState<T>(initial_value);
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        try {
+            const stored = localStorage.getItem(path);
+
+            if (stored !== null) {
+                setValue(JSON.parse(stored) as T);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+
+        setLoaded(true);
+    }, [path])
+
+    useEffect(() => {
+        if (!loaded) return;
+        localStorage.setItem(path, JSON.stringify(value));
+    }, [path, value, loaded]);
+
+    return [value, setValue] as const;
 }

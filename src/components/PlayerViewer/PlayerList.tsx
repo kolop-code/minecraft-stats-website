@@ -1,22 +1,25 @@
-import React, {type JSX, StrictMode, useEffect, useState} from "react";
-import {type PlayerInventories} from "../../../public/ts/types.ts";
+import React, {type JSX, useEffect, useState} from "react";
 
-import Card from "./Card";
 import {PlayerViewer} from "./PlayerViewer.tsx";
-import {useMinecraftSocket} from "../../../public/ts/useMinecraftSocket.ts";
+import {type PlayerDetails, type PlayerList} from "../../../public/ts/useMinecraftSocket.ts";
+import {ListContainer} from "./ListContainer.tsx";
 
-function PlayerList(): JSX.Element {
+export function PlayerList({
+                               connected,
+                               playersList,
+                               playerDetails,
+                               setSelectedUuid,
+                           }: {
+    connected: boolean;
+    playersList: PlayerList | undefined;
+    playerDetails: PlayerDetails | null;
+    setSelectedUuid: (uid: string) => void;
+}): JSX.Element {
 
     const [width, setWidth] = useState(0);
     const [minWidth, setMinWidth] = useState(0);
     const [maxWidth, setMaxWidth] = useState(0);
-    const [selectedUuid, setSelectedUuid] = useState<string | null>(null);
 
-    const {
-        playersList,
-        playerDetails,
-        connected
-    } = useMinecraftSocket(selectedUuid);
 
     useEffect(() => {
         setWidth(window.innerWidth / 2);
@@ -61,47 +64,30 @@ function PlayerList(): JSX.Element {
     }
 
     return (
-        <StrictMode>
-            <div className="player__container">
-                <div className="player-list"
-                     style={{width}}
-                >
-                    <div className="player-list__head">
-                        <h2 className="player-list__title">Players</h2>
-                        {connected && <p className="player-list__connection-state">{`Connected`}</p>}
-                        {!connected && <p className="player-list__connection-state">{`Reconnecting`}</p>}
-                    </div>
-                    <search>
-                        <form onSubmit={submitSearch}>
-                            <label htmlFor="player-list__search" className="player-list__search" />
-                            <input type="search" placeholder="Find a player..." id="player-list__search" />
-                        </form>
-                    </search>
-                    <ul className="player-list__list">
-                        {
-                            playersList.map((player, i) =>
-                                <Card
-                                    health={player.health}
-                                    hunger={player.hunger}
-                                    ip_address={player.ip_address}
-                                    key={player.uuid}
-                                    player_name={player.name}
-                                    uuid={player.uuid}
-                                    is_online={player.is_online}
-                                    index={i}
-                                    setUuid={setSelectedUuid}
-                                />
-                            )
-                        }
-                    </ul>
+        <div className="player__container">
+            <div className="player-list"
+                 style={{width}}
+            >
+                <div className="player-list__head">
+                    <h2 className="player-list__title">Players</h2>
+                    {connected && <p className="player-list__connection-state">{`Connected`}</p>}
+                    {!connected && <p className="player-list__connection-state">{`Reconnecting`}</p>}
                 </div>
-                <div className="player__resize-handle"
-                     onPointerDown={startResize}/>
-                <div className="player-viewer">
-                    <PlayerViewer player={playerDetails}/>
-                </div>
+                <search>
+                    <form onSubmit={submitSearch}>
+                        <label htmlFor="player-list__search" className="player-list__search"/>
+                        <input type="search" placeholder="Find a player..." id="player-list__search"/>
+                    </form>
+                </search>
+
+                <ListContainer playersList={playersList} setSelectedUuid={setSelectedUuid}/>
             </div>
-        </StrictMode>
+            <div className="player__resize-handle"
+                 onPointerDown={startResize}/>
+            <div className="player-viewer">
+                <PlayerViewer player={playerDetails}/>
+            </div>
+        </div>
     );
 }
 

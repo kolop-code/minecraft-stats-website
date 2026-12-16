@@ -1,5 +1,6 @@
 import {z} from "astro/zod";
 import {useEffect, useRef, useState} from "react";
+import {setMinecraftServerVersion} from "./minecraftRenderer.ts";
 
 const PlayerListScheme = z.array(
     z.object({
@@ -64,12 +65,23 @@ type ServerMessage = {
 } | {
     type: "player_snapshot" | "player_update",
     data: PlayerDetails
+} | {
+    type: "handshake_response",
+    version: string
+} | {
+    type: "authentication",
+    authorized: boolean
 }
 
 const WS_URL = "ws://127.0.0.1:8080";
 
-export function useMinecraftSocket(uuid: string | null) {
-
+export function useMinecraftSocket({
+                                       uuid,
+                                       setAuthenticated
+                                   }: {
+    uuid: string | null;
+    setAuthenticated: (val: boolean) => void;
+}) {
     const socketRef = useRef<WebSocket | null>(null);
     const uuidRef = useRef(uuid);
 
@@ -77,6 +89,17 @@ export function useMinecraftSocket(uuid: string | null) {
     const [playerDetails, setPlayerDetails] = useState<PlayerDetails | null>(null);
 
     const [connected, setConnected] = useState(false);
+
+    function login(passwd: string) {
+        if (!socketRef.current || socketRef.current.readyState !== WebSocket.OPEN) {
+            return;
+        }
+
+        socketRef.current.send(JSON.stringify({
+            type: "authentication",
+            passwd: passwd
+        }))
+    }
 
     useEffect(() => {
         uuidRef.current = uuid;
@@ -116,6 +139,9 @@ export function useMinecraftSocket(uuid: string | null) {
                 reconnectAttempts = 0;
                 setConnected(true);
                 socket?.send(JSON.stringify({
+                    type: "handshake_request"
+                }));
+                socket?.send(JSON.stringify({
                     type: "subscribe_players"
                 }));
                 const uuid = uuidRef.current;
@@ -131,6 +157,8 @@ export function useMinecraftSocket(uuid: string | null) {
 
                 const message = JSON.parse(event.data) as ServerMessage;
 
+                console.log(message);
+
                 switch (message.type) {
 
                     case "players_snapshot":
@@ -144,6 +172,20 @@ export function useMinecraftSocket(uuid: string | null) {
                         break;
                     case "player_update":
                         setPlayerDetails(message.data);
+                        break;
+                    case "handshake_response":
+                        setMinecraftServerVersion(message.version);
+                        break;
+                    case "authentication":
+                        setAuthenticated(message.authorized)
+                        if (message.authorized) {
+                            socket?.send(JSON.stringify({
+                                type: "handshake_request"
+                            }));
+                            socket?.send(JSON.stringify({
+                                type: "subscribe_players"
+                            }));
+                        }
                         break;
                 }
             });
@@ -174,8 +216,9 @@ export function useMinecraftSocket(uuid: string | null) {
     }, []);
 
     return {
-        playersList: playersList,
-        playerDetails: playerDetails,
-        connected
+        playersList,
+        playerDetails,
+        connected,
+        login
     };
 }

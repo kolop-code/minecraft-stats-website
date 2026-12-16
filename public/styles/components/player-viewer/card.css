@@ -2,27 +2,26 @@
 .card {
     border: var(--border-width-1) solid var(--color-border-primary);
     box-shadow: rgba(0, 0, 0, 0.25) 0 0 2px 2px;
-    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-m);
+    padding: var(--space-2xs) var(--space-m);
     border-radius: 10rem;
 }
 
 .card__list {
     display: flex;
-    gap: var(--space-s);
+    gap: 4px;
 
     & > * {
         list-style: none;
+        overflow: hidden;
     }
 }
 
 .card__player-name {
     font-size: var(--font-size-s);
-    flex: 1 1;
 }
 
 .card__is-online {
     font-size: var(--font-size-s);
-    flex: 1 1;
 }
 
 .card__is-online--online {
@@ -35,13 +34,11 @@
 
 .card__player-ip {
     font-size: var(--font-size-s);
-    flex: 1 1;
 }
 
 .icon__container {
     display: flex;
     gap: var(--space-xs);
-    flex: 1 0;
     padding-right: var(--space-m);
 }
 
@@ -50,7 +47,6 @@
     min-width: auto;
     aspect-ratio: 1 / 1;
     position: relative;
-    flex-shrink: 0;
 
     & > * {
         width: 100%;
@@ -62,6 +58,5 @@
 
 .icon__text {
     font-size: var(--font-size-s);
-    flex-shrink: 0;
     width: fit-content;
 }

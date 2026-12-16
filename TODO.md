@@ -8,12 +8,17 @@
 - [x] ~~Solve problem with rendering block type items in PlayerViewer inventory~~
 - [ ] 
 - [x] Add player 3D model with their skin and ~~show slots for equipment and offhand item~~
-- [ ] Add option for owners of my plugin to include theirs custom resource packs or mods
+- [ ] Add option for owners of my plugin to include theirs custom resource packs or mods (server resource pack can be fetched with Bukkit.getServerResourcePack())
 - [ ] Add player chat history and overall chat history
 - [ ] add player activity timeline? (log every activity and show it in timeline)
 - [x] ~~Add to PlayerViewer players potion effects~~
 - [ ] Show details about item when users cursor collide with item (name, enchants and namespace)
 - [x] ~~Hook with Vault plugin to get economy info.~~
+- [ ] Add info about player when was last online.
+- [ ] Reduce traffic between server and browser by sending whole array only once and then send only parts that are being updated
+- [x] ~~Fetch Minecraft base resource pack from official Minecraft websites by server version~~
+- [ ] deeper integration with EssentialsX?
+- [ ] Secure connection with password !IMPORTANT
 
 # Ideas
 

@@ -1,0 +1,55 @@
+
+.authentication__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg);
+}
+
+.authentication__container {
+    position: absolute;
+    border: var(--border-width-1) solid var(--color-border-primary);
+    border-radius: var(--corner-radius-2);
+    padding: var(--space-s);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.authentication__content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-xs);
+}
+
+.authentication__login {
+    border-radius: 5rem;
+    color: var(--color-text-primary-contrast);
+    background: var(--color-primary);
+    border: var(--border-width-1) solid var(--color-primary);
+    padding: calc(var(--space-xs)/2) var(--space-xs);
+}
+
+.authentication__domain {
+    color: var(--color-text-primary-contrast);
+}
+
+.authentication__password {
+    color: var(--color-text-primary-contrast);
+}
+
+.authentication__container input {
+    width: 225px;
+    padding: calc(var(--space-xs)/2) var(--space-s);
+    background: var(--color-input-bg);
+    border-radius: 5rem;
+    border: var(--border-width-1) solid var(--color-border-primary);
+
+    &:focus-visible {
+        transition: 0.15s;
+        outline: none;
+        border: var(--border-width-1) solid var(--color-primary);
+    }
+}
